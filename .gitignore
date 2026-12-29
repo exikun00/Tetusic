@@ -1,0 +1,9 @@
+/target
+Cargo.lock
+*.db
+*.db-wal
+*.db-shm
+/music
+*.log
+.DS_Store
+.env

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    
+    <style>
+      .purple-fill { fill: #8B2CF5; }
+      .purple-stroke { stroke: #8B2CF5; }
+      .collar-fill { fill: #2A3E48; }
+      .shadow-fill { fill: #000000; }
+      .shadow-stroke { stroke: #000000; }
+      .white-fill { fill: #FFFFFF; }
+      .white-stroke { stroke: #FFFFFF; }
+      .drill-letter {
+        fill: #8B2CF5;
+        stroke: #FFFFFF;
+        stroke-width: 20;
+        stroke-linejoin: round;
+        paint-order: stroke fill;
+      }
+      .drill-shadow {
+        fill: #000000;
+        stroke: #000000;
+        stroke-width: 14;
+        stroke-linejoin: round;
+      }
+    </style>
+
+    
+    <g id="base-silhouette">
+      
+      <path d="M 220,250 L 175,405 C 185,460 212,490 212,505 L 182,538 C 195,585 225,660 262,705 C 295,725 360,715 435,685 L 495,820 L 635,745 L 610,595 L 520,290 Z" />
+      
+      <path d="M 460,35 C 610,35 730,130 765,280 C 785,390 760,520 650,610 C 605,640 572,635 558,610 C 546,580 528,582 518,622 C 502,685 480,762 442,812 C 414,842 390,852 372,856 C 415,790 432,710 432,610 C 432,535 425,475 415,442 C 365,415 315,370 272,315 C 285,375 305,435 335,468 C 275,485 215,455 178,402 C 168,425 178,455 190,475 C 145,425 135,335 155,228 C 138,225 122,222 115,218 C 145,200 175,165 210,125 C 275,65 360,35 460,35 Z" />
+      
+      <path d="M 445,812 C 515,790 595,745 660,718 C 675,750 682,785 685,815 C 635,875 585,925 538,962 C 495,915 465,865 445,812 Z" />
+    </g>
+
+    
+    <clipPath id="collar-clip">
+      <path d="M 445,812 C 515,790 595,745 660,718 C 675,750 682,785 685,815 C 635,875 585,925 538,962 C 495,915 465,865 445,812 Z" />
+    </clipPath>
+
+    
+    <path id="letter-s-spine" d="M 840,286 C 824,272 748,270 732,294 C 714,318 730,338 784,346 C 840,354 858,376 842,402 C 824,422 744,420 722,402" fill="none" stroke-linecap="round" />
+    <path id="letter-c-spine" d="M 784,494 C 760,474 696,478 684,546 C 696,614 760,618 784,598" fill="none" stroke-linecap="round" />
+  </defs>
+
+  
+  <use href="#base-silhouette" class="shadow-fill" transform="translate(-48, 16)" />
+
+  
+  <path class="white-fill" d="M 220,250 L 175,405 C 185,460 212,490 212,505 L 182,538 C 195,585 225,660 262,705 C 295,725 360,715 435,685 L 495,820 L 635,745 L 610,595 L 520,290 Z" />
+
+  
+  <g>
+    <path class="collar-fill" d="M 445,812 C 515,790 595,745 660,718 C 675,750 682,785 685,815 C 635,875 585,925 538,962 C 495,915 465,865 445,812 Z" />
+    <path class="purple-fill" clip-path="url(#collar-clip)" d="M 475,905 C 545,862 620,805 688,742 L 694,764 C 626,826 552,882 486,924 Z" />
+  </g>
+
+  
+  <path class="purple-fill" d="M 460,35 C 610,35 730,130 765,280 C 785,390 760,520 650,610 C 605,640 572,635 558,610 C 546,580 528,582 518,622 C 502,685 480,762 442,812 C 414,842 390,852 372,856 C 415,790 432,710 432,610 C 432,535 425,475 415,442 C 365,415 315,370 272,315 C 285,375 305,435 335,468 C 275,485 215,455 178,402 C 168,425 178,455 190,475 C 145,425 135,335 155,228 C 138,225 122,222 115,218 C 145,200 175,165 210,125 C 275,65 360,35 460,35 Z" />
+
+  
+  <g transform="rotate(2, 690, 350)">
+    
+    <g transform="translate(-10, 24)">
+      
+      <path class="drill-shadow" d="M 465,78 H 592 Q 602,78 602,88 V 126 Q 602,136 592,136 H 557 V 220 Q 557,230 547,230 H 510 Q 500,230 500,220 V 136 H 465 Q 455,136 455,126 V 88 Q 455,78 465,78 Z" />
+      <path class="drill-shadow" d="M 626,80 H 746 Q 756,80 756,90 V 108 Q 756,118 746,118 H 668 V 137 H 732 Q 742,137 742,147 V 163 Q 742,173 732,173 H 668 V 192 H 746 Q 756,192 756,202 V 222 Q 756,232 746,232 H 626 Q 616,232 616,222 V 90 Q 616,80 626,80 Z" />
+      <path class="drill-shadow" d="M 780,78 H 910 Q 920,78 920,88 V 126 Q 920,136 910,136 H 874 V 220 Q 874,230 864,230 H 826 Q 816,230 816,220 V 136 H 780 Q 770,136 770,126 V 88 Q 770,78 780,78 Z" />
+      
+      <path class="drill-shadow" d="M 505,254 H 540 Q 550,254 550,264 V 356 C 550,378 564,386 583.5,386 C 603,386 617,378 617,356 V 264 Q 617,254 627,254 H 662 Q 672,254 672,264 V 358 C 672,412 634,434 583.5,434 C 533,434 495,412 495,358 V 264 Q 495,254 505,254 Z" />
+      <use href="#letter-s-spine" class="shadow-stroke" stroke-width="60" />
+      
+      <g transform="rotate(-7, 680, 545)">
+        <rect class="drill-shadow" x="568" y="458" width="52" height="176" rx="14" />
+        <use href="#letter-c-spine" class="shadow-stroke" stroke-width="62" />
+      </g>
+    </g>
+
+    
+    <g transform="rotate(-7, 680, 545)">
+      <rect class="drill-letter" x="568" y="458" width="52" height="176" rx="14" />
+      <use href="#letter-c-spine" class="white-stroke" stroke-width="70" />
+      <use href="#letter-c-spine" class="purple-stroke" stroke-width="48" />
+    </g>
+
+    
+    <g>
+      <path class="drill-letter" d="M 505,254 H 540 Q 550,254 550,264 V 356 C 550,378 564,386 583.5,386 C 603,386 617,378 617,356 V 264 Q 617,254 627,254 H 662 Q 672,254 672,264 V 358 C 672,412 634,434 583.5,434 C 533,434 495,412 495,358 V 264 Q 495,254 505,254 Z" />
+      <use href="#letter-s-spine" class="white-stroke" stroke-width="68" />
+      <use href="#letter-s-spine" class="purple-stroke" stroke-width="46" />
+    </g>
+
+    
+    <g>
+      <path class="drill-letter" d="M 465,78 H 592 Q 602,78 602,88 V 126 Q 602,136 592,136 H 557 V 220 Q 557,230 547,230 H 510 Q 500,230 500,220 V 136 H 465 Q 455,136 455,126 V 88 Q 455,78 465,78 Z" />
+      <path class="drill-letter" d="M 626,80 H 746 Q 756,80 756,90 V 108 Q 756,118 746,118 H 668 V 137 H 732 Q 742,137 742,147 V 163 Q 742,173 732,173 H 668 V 192 H 746 Q 756,192 756,202 V 222 Q 756,232 746,232 H 626 Q 616,232 616,222 V 90 Q 616,80 626,80 Z" />
+      <path class="drill-letter" d="M 780,78 H 910 Q 920,78 920,88 V 126 Q 920,136 910,136 H 874 V 220 Q 874,230 864,230 H 826 Q 816,230 816,220 V 136 H 780 Q 770,136 770,126 V 88 Q 770,78 780,78 Z" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Test, Clippy & Build
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run test suite
+        run: cargo test
+
+      - name: Run Clippy lints
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Verify release build
+        run: cargo build --release
+
+      - name: Install packaging tools (cargo-deb & cargo-generate-rpm)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deb, cargo-generate-rpm
+
+      - name: Verify .deb and .rpm packaging
+        run: |
+          cargo deb --no-build --no-strip
+          cargo generate-rpm
+          dpkg-deb --info target/debian/*.deb
+          dpkg-deb --contents target/debian/*.deb
+          ls -lh target/debian/*.deb target/generate-rpm/*.rpm

@@ -1,0 +1,106 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build (${{ matrix.asset_arch }})
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            asset_arch: x86_64
+            cross_gcc: ""
+          - target: aarch64-unknown-linux-gnu
+            asset_arch: aarch64
+            cross_gcc: gcc-aarch64-linux-gnu
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Install cross-compilation toolchain
+        if: matrix.cross_gcc != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ${{ matrix.cross_gcc }}
+
+      - name: Install packaging tools (cargo-deb & cargo-generate-rpm)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deb, cargo-generate-rpm
+
+      - name: Build release binary
+        env:
+          CC_aarch64_unknown_linux_gnu: aarch64-linux-gnu-gcc
+          AR_aarch64_unknown_linux_gnu: aarch64-linux-gnu-ar
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Package tarball, .deb, and .rpm
+        shell: bash
+        run: |
+          mkdir -p release-out dist
+          cp "target/${{ matrix.target }}/release/tetusic" dist/tetusic
+          chmod +x dist/tetusic
+          tar -C dist -czf "release-out/tetusic-linux-${{ matrix.asset_arch }}.tar.gz" tetusic
+          rm -rf dist
+
+          cargo deb --no-build --no-strip --target "${{ matrix.target }}" -o release-out/
+          cargo generate-rpm --target "${{ matrix.target }}" -o release-out/
+          ls -la release-out/
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tetusic-linux-${{ matrix.asset_arch }}
+          path: release-out/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: release-assets
+        run: sha256sum tetusic-*.tar.gz tetusic*.deb tetusic*.rpm > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/*.tar.gz
+            release-assets/*.deb
+            release-assets/*.rpm
+            release-assets/SHA256SUMS.txt

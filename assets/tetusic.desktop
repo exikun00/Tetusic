@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Tetusic
+GenericName=Music Downloader & Manager
+Comment=Descargador y administrador de música en terminal con yt-dlp
+Exec=tetusic
+Icon=tetusic
+Terminal=true
+Categories=AudioVideo;Audio;Music;ConsoleOnly;
+Keywords=music;yt-dlp;download;audio;opus;tui;playlist;
+StartupNotify=false

@@ -1,0 +1,81 @@
+[package]
+name = "tetusic"
+version = "1.0.0"
+edition = "2024"
+authors = ["Exikun00"]
+description = "Single-binary TUI and headless music downloader/manager powered by yt-dlp and SQLite"
+repository = "https://github.com/exikun00/tetusic"
+license = "GPL-3.0-or-later"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+crossterm = "0.28"
+directories = "5"
+ratatui = "0.29"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = true
+
+[package.metadata.deb]
+maintainer = "Exikun00 <exikun00@users.noreply.github.com>"
+copyright = "2026, Exikun00"
+license-file = ["LICENSE", "0"]
+extended-description = """\
+Single-binary TUI and headless music downloader/manager powered by yt-dlp and SQLite. \
+Supports Album, Single, Mix, and Discography profiles, exclusions, concurrent downloads, \
+systemd timers, and Spanish/English localization."""
+depends = "libc6"
+recommends = "ffmpeg"
+suggests = "yt-dlp"
+section = "sound"
+priority = "optional"
+assets = [
+    ["target/release/tetusic", "usr/bin/tetusic", "755"],
+    ["assets/tetusic.desktop", "usr/share/applications/tetusic.desktop", "644"],
+    ["assets/icons/hicolor/scalable/apps/tetusic.svg", "usr/share/icons/hicolor/scalable/apps/tetusic.svg", "644"],
+    ["assets/icons/hicolor/16x16/apps/tetusic.png", "usr/share/icons/hicolor/16x16/apps/tetusic.png", "644"],
+    ["assets/icons/hicolor/32x32/apps/tetusic.png", "usr/share/icons/hicolor/32x32/apps/tetusic.png", "644"],
+    ["assets/icons/hicolor/48x48/apps/tetusic.png", "usr/share/icons/hicolor/48x48/apps/tetusic.png", "644"],
+    ["assets/icons/hicolor/64x64/apps/tetusic.png", "usr/share/icons/hicolor/64x64/apps/tetusic.png", "644"],
+    ["assets/icons/hicolor/128x128/apps/tetusic.png", "usr/share/icons/hicolor/128x128/apps/tetusic.png", "644"],
+    ["assets/icons/hicolor/256x256/apps/tetusic.png", "usr/share/icons/hicolor/256x256/apps/tetusic.png", "644"],
+    ["assets/icons/hicolor/512x512/apps/tetusic.png", "usr/share/icons/hicolor/512x512/apps/tetusic.png", "644"],
+    ["README.md", "usr/share/doc/tetusic/README.md", "644"],
+    ["README.en.md", "usr/share/doc/tetusic/README.en.md", "644"],
+]
+
+[package.metadata.generate-rpm]
+auto-req = "no"
+assets = [
+    { source = "target/release/tetusic", dest = "/usr/bin/tetusic", mode = "0755" },
+    { source = "assets/tetusic.desktop", dest = "/usr/share/applications/tetusic.desktop", mode = "0644" },
+    { source = "assets/icons/hicolor/scalable/apps/tetusic.svg", dest = "/usr/share/icons/hicolor/scalable/apps/tetusic.svg", mode = "0644" },
+    { source = "assets/icons/hicolor/16x16/apps/tetusic.png", dest = "/usr/share/icons/hicolor/16x16/apps/tetusic.png", mode = "0644" },
+    { source = "assets/icons/hicolor/32x32/apps/tetusic.png", dest = "/usr/share/icons/hicolor/32x32/apps/tetusic.png", mode = "0644" },
+    { source = "assets/icons/hicolor/48x48/apps/tetusic.png", dest = "/usr/share/icons/hicolor/48x48/apps/tetusic.png", mode = "0644" },
+    { source = "assets/icons/hicolor/64x64/apps/tetusic.png", dest = "/usr/share/icons/hicolor/64x64/apps/tetusic.png", mode = "0644" },
+    { source = "assets/icons/hicolor/128x128/apps/tetusic.png", dest = "/usr/share/icons/hicolor/128x128/apps/tetusic.png", mode = "0644" },
+    { source = "assets/icons/hicolor/256x256/apps/tetusic.png", dest = "/usr/share/icons/hicolor/256x256/apps/tetusic.png", mode = "0644" },
+    { source = "assets/icons/hicolor/512x512/apps/tetusic.png", dest = "/usr/share/icons/hicolor/512x512/apps/tetusic.png", mode = "0644" },
+    { source = "LICENSE", dest = "/usr/share/licenses/tetusic/LICENSE", mode = "0644", doc = true },
+    { source = "README.md", dest = "/usr/share/doc/tetusic/README.md", mode = "0644", doc = true },
+    { source = "README.en.md", dest = "/usr/share/doc/tetusic/README.en.md", mode = "0644", doc = true },
+]
+
+[package.metadata.generate-rpm.suggests]
+ffmpeg = "*"
+"yt-dlp" = "*"
